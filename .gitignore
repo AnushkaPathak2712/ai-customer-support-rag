@@ -2,26 +2,23 @@
 venv/
 env/
 .env
-.env.local
-*.py[cod]
+
+# Python cache
 __pycache__/
-
-# IDE
-.vscode/
-.idea/
-*.swp
-
-# Logs
-logs/
-*.log
+*.pyc
 
 # Testing
 .pytest_cache/
 .coverage
 
-# OS files
+# IDE
+.vscode/
+.idea/
+
+# OS
 .DS_Store
 Thumbs.db
 
-# Derived data (optional – you can keep it to save time)
-# derived_data/
+# Logs
+logs/
+*.log
