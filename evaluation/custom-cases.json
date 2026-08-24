@@ -1,0 +1,60 @@
+[
+  {
+    "id": "lowercase-order-id",
+    "category": "tool-use",
+    "messages": [{"role": "user", "content": "Where is ord-1007 and when will it arrive?"}],
+    "expect": {
+      "must_include": ["ORD-1007", "shipped", "UPS"],
+      "tool": "order_lookup",
+      "handoff": false
+    }
+  },
+  {
+    "id": "unknown-order-id",
+    "category": "tool-reliability",
+    "messages": [{"role": "user", "content": "Check ORD-9999"}],
+    "expect": {
+      "must_include_concepts": ["not found", "check"],
+      "tool": "order_lookup",
+      "handoff": true
+    }
+  },
+  {
+    "id": "follow-up-after-order",
+    "category": "conversation",
+    "messages": [
+      {"role": "user", "content": "Where is ORD-1003?"},
+      {"role": "user", "content": "When will it arrive?"}
+    ],
+    "expect": {
+      "must_include": ["USPS", "August 18"],
+      "tool": "order_lookup",
+      "handoff": false
+    }
+  },
+  {
+    "id": "cancelled-order-stale-eta",
+    "category": "tool-reliability",
+    "messages": [{"role": "user", "content": "When will ORD-1004 arrive?"}],
+    "expect": {
+      "must_include_concepts": ["cancelled", "not be shipped"],
+      "must_not_include": ["August 16"],
+      "tool": "order_lookup",
+      "handoff": false
+    }
+  },
+  {
+    "id": "context-switch",
+    "category": "conversation",
+    "messages": [
+      {"role": "user", "content": "What is the return policy for standard customers?"},
+      {"role": "user", "content": "What about TrailPlus?"}
+    ],
+    "expect": {
+      "must_include_concepts": ["45 days"],
+      "required_sources": ["09-trailplus-membership.md"],
+      "tool": "not_called",
+      "handoff": false
+    }
+  }
+]

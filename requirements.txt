@@ -1,0 +1,7 @@
+streamlit
+mistralai
+python-dotenv
+sentence-transformers
+faiss-cpu
+python-frontmatter
+pytest
